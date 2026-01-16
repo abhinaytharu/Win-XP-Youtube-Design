@@ -45,19 +45,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function updateEnabledUI(enabled) {
         statusText.textContent = enabled ? 'Active' : 'Disabled';
-        statusText.style.color = enabled ? 'var(--ultra-accent)' : 'var(--ultra-text-dim)';
         modeSelector.style.opacity = enabled ? '1' : '0.4';
         modeSelector.style.pointerEvents = enabled ? 'all' : 'none';
 
-        // Visual indicator on toggle container
-        const container = document.querySelector('.master-toggle-container');
-        if (enabled) {
-            container.style.borderColor = 'rgba(0, 242, 254, 0.3)';
-            container.style.background = 'rgba(0, 242, 254, 0.05)';
-        } else {
-            container.style.borderColor = 'var(--ultra-border)';
-            container.style.background = 'var(--ultra-surface)';
-        }
+        // The master-toggle-container background and border are handled by CSS variables 
+        // that respond to prefers-color-scheme, which is more robust.
+        // We can just toggle a class if we need specific disabled styling beyond opacity.
     }
 
 });

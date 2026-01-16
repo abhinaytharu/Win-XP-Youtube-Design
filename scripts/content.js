@@ -89,6 +89,7 @@
       this.setupNavigationGuard();
       this.setupActivityTracker();
       this.setupFullscreenListener();
+      this.setupThemeObserver();
 
       console.log("Ultra Productivity 3.2: Intent Engine Active");
 
@@ -137,15 +138,31 @@
       window.addEventListener('keydown', resetTimer);
       window.addEventListener('mousedown', resetTimer);
       resetTimer(); // Init
+    }
 
-      // System Theme Listener
-      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    setupThemeObserver() {
+      const updateTheme = () => {
+        const isDark = document.documentElement.hasAttribute('dark');
         const canvas = this.shadowRoot?.getElementById('ultra-canvas');
         if (canvas && this.ctx) {
-          const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches;
-          this.ctx.strokeStyle = isLightMode ? '#2d3436' : '#fff';
+          // Sync drawing color with theme
+          this.ctx.strokeStyle = isDark ? '#f1f1f1' : '#2d3436';
         }
+        // Force refresh of layout to ensure variables-based styles are correct
+        this.syncLayout();
+      };
+
+      // Watch for YouTube's theme toggle
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((m) => {
+          if (m.attributeName === 'dark') updateTheme();
+        });
       });
+      observer.observe(document.documentElement, { attributes: true });
+
+      // Fallback for system preference if no 'dark' attribute exists
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateTheme);
+      updateTheme();
     }
 
 

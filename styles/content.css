@@ -6,37 +6,42 @@
 :root {
   /* Common */
   --ultra-accent: #3ea6ff;
-  --ultra-accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --ultra-success: #00f2fe;
-  --ultra-danger: #f75c7e;
-
-  /* Dark Theme (Default) */
-  --ultra-bg: #030303;
-  --ultra-surface: rgba(255, 255, 255, 0.02);
-  --ultra-surface-hover: rgba(255, 255, 255, 0.05);
-  --ultra-text-main: #ffffff;
-  --ultra-text-dim: rgba(255, 255, 255, 0.5);
-  --ultra-border: rgba(255, 255, 255, 0.08);
-  --ultra-glass: rgba(15, 15, 20, 0.8);
-  --ultra-shadow: 0 30px 60px rgba(0, 0, 0, 0.7);
-  --ultra-dash-bg: radial-gradient(circle at 10% 20%, rgba(79, 172, 254, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.05) 0%, transparent 40%);
-  --ultra-text-outline: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+  --ultra-success: #2ba640;
+  --ultra-danger: #ff0033;
+  --ultra-font-stack: "Roboto", "Arial", sans-serif;
 }
 
+/* Light Mode (Targeting presence/absence of 'dark' attribute on html) */
+html:not([dark]) {
+  --ultra-bg: #ffffff;
+  --ultra-surface: #f1f1f1;
+  --ultra-surface-hover: #e5e5e5;
+  --ultra-text-main: #0f0f0f;
+  --ultra-text-dim: #606060;
+  --ultra-border: rgba(0, 0, 0, 0.1);
+  --ultra-shadow: rgba(0, 0, 0, 0.1) 0px 4px 32px 0px;
+  --ultra-accent: #065fd4;
+  --ultra-accent-gradient: var(--ultra-accent);
+}
+
+/* Dark Mode (Default / html[dark]) */
+html[dark],
+:root {
+  --ultra-bg: #0f0f0f;
+  --ultra-surface: #212121;
+  --ultra-surface-hover: #3f3f3f;
+  --ultra-text-main: #f1f1f1;
+  --ultra-text-dim: #aaaaaa;
+  --ultra-border: rgba(255, 255, 255, 0.1);
+  --ultra-shadow: rgba(0, 0, 0, 0.6) 0px 4px 32px 0px;
+  --ultra-accent: #3ea6ff;
+  --ultra-accent-gradient: var(--ultra-accent);
+}
+
+/* System Preference Fallback (if YouTube for some reason doesn't set 'dark') */
 @media (prefers-color-scheme: light) {
-  :root {
-    --ultra-bg: #f8fafc;
-    --ultra-surface: #ffffff;
-    --ultra-surface-hover: #f1f5f9;
-    --ultra-text-main: #0f172a;
-    --ultra-text-dim: #475569;
-    --ultra-border: rgba(0, 0, 0, 0.12);
-    --ultra-glass: rgba(255, 255, 255, 0.9);
-    --ultra-shadow: 0 20px 50px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.04);
-    --ultra-dash-bg: radial-gradient(circle at 10% 20%, rgba(79, 172, 254, 0.06) 0%, transparent 40%),
-      radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.06) 0%, transparent 40%);
-    --ultra-text-outline: none;
+  html:not([dark]) {
+    --ultra-accent: #065fd4;
   }
 }
 
@@ -107,16 +112,14 @@
   height: calc(100vh - 56px);
   overflow-y: auto;
   padding: 60px 10% 100px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--ultra-font-stack);
   color: var(--ultra-text-main);
   z-index: 1000;
   position: fixed;
   top: 56px;
   left: 0;
   box-sizing: border-box;
-  background-image: var(--ultra-dash-bg);
   scrollbar-width: none;
-  text-shadow: var(--ultra-text-outline);
 }
 
 #ultra-monk-dashboard::-webkit-scrollbar {
@@ -134,14 +137,11 @@
 }
 
 .dash-container h1 {
-  background: var(--accent-gradient);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   font-size: 56px;
   font-weight: 800;
   letter-spacing: -3px;
-  margin-bottom: 10px;
+  margin-bottom: 20px;
+  color: var(--ultra-text-main);
 }
 
 .dash-grid {
@@ -157,15 +157,14 @@
   background: var(--ultra-surface);
   border: 1px solid var(--ultra-border);
   padding: 32px;
-  border-radius: 24px;
+  border-radius: 12px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(20px);
   position: relative;
   overflow: hidden;
-  box-shadow: var(--ultra-shadow);
+  box-shadow: none;
 }
 
 
@@ -180,24 +179,22 @@
 }
 
 .dash-card:hover {
-  transform: translateY(-12px) scale(1.02);
-  border-color: var(--ultra-accent);
   background: var(--ultra-surface-hover);
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+  border-color: transparent;
 }
 
 
 .dash-card .id {
   display: inline-block;
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
-  color: var(--accent-color);
+  color: var(--ultra-text-dim);
   margin-bottom: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  background: rgba(0, 242, 254, 0.1);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  background: var(--ultra-surface-hover);
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
 
 .dash-card .title-stub {
@@ -215,14 +212,12 @@
   align-items: center;
   gap: 12px;
   background: var(--ultra-surface);
-  border: 1px solid var(--ultra-border);
   padding: 8px 16px;
-  border-radius: 99px;
-  font-size: 13px;
+  border-radius: 18px;
+  font-size: 14px;
   color: var(--ultra-text-main);
-  backdrop-filter: blur(12px);
-  font-weight: 700;
-  transition: all 0.3s;
+  font-weight: 500;
+  transition: background 0.2s;
 }
 
 .stat-pill:hover {
@@ -256,49 +251,44 @@ body.ultra-panel-open ytd-watch-flexy[flexy] {
 #ultra-navbar-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-right: 20px;
-  margin-left: 10px;
-  text-shadow: var(--ultra-text-outline);
+  gap: 8px;
+  margin-right: 16px;
+  margin-left: 8px;
 }
 
 .ultra-nav-btn {
   background: var(--ultra-surface);
-  color: var(--ultra-text-dim) !important;
-  border: 1px solid var(--ultra-border);
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--ultra-text-main) !important;
+  border: none;
+  padding: 0 16px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: background 0.2s;
   white-space: nowrap;
 }
 
 .ultra-nav-btn:hover {
   background: var(--ultra-surface-hover);
-  color: var(--ultra-text-main) !important;
-  transform: translateY(-2px);
-  border-color: var(--ultra-accent);
 }
 
 
 .ultra-nav-btn.mode-monk {
-  border-color: rgba(247, 92, 126, 0.4);
   color: var(--ultra-danger) !important;
 }
 
 .ultra-nav-btn.mode-study {
-  border-color: rgba(0, 242, 254, 0.4);
-  color: var(--ultra-success) !important;
+  color: var(--ultra-accent) !important;
 }
 
 /* Learning Analytics Button Specific */
 #ultra-nav-analytics {
-  background: var(--ultra-accent-gradient);
-  color: #000 !important;
-  border: none;
-  font-weight: 800;
+  background: var(--ultra-accent);
+  color: var(--ultra-bg) !important;
+  font-weight: 500;
 }
 
 #ultra-nav-analytics:hover {
@@ -307,20 +297,20 @@ body.ultra-panel-open ytd-watch-flexy[flexy] {
 
 /* --- GLOBAL UI FIXES --- */
 #ultra-open-panel-btn {
-  background: var(--ultra-accent-gradient);
-  color: #000;
+  background: var(--ultra-accent);
+  color: var(--ultra-bg);
   border: none;
-  padding: 12px 24px;
-  border-radius: 30px;
-  font-weight: 800;
-  font-size: 13px;
+  padding: 0 24px;
+  height: 36px;
+  line-height: 36px;
+  border-radius: 18px;
+  font-weight: 500;
+  font-size: 14px;
   cursor: pointer;
   margin-top: 20px;
-  transition: all 0.3s;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.2s;
 }
 
 #ultra-open-panel-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0, 242, 254, 0.4);
+  opacity: 0.9;
 }
